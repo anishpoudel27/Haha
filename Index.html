@@ -1,0 +1,2656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b14">
+<title>Kanti SS | School Management</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#060914;
+  --bg2:#0b1020;
+  --card:#10182b;
+  --card2:#131d33;
+  --border:#24314c;
+  --text:#f1f5ff;
+  --muted:#8d9ab3;
+  --cyan:#39d9ff;
+  --blue:#5c8cff;
+  --purple:#9b7cff;
+  --green:#4de2a3;
+  --yellow:#ffd166;
+  --red:#ff6680;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at 80% 0%,#172956 0,transparent 30%),
+    radial-gradient(circle at 0% 100%,#111e3d 0,transparent 25%),
+    var(--bg);
+  color:var(--text);
+  min-height:100vh;
+}
+
+button,input,select{font:inherit}
+
+button{
+  cursor:pointer;
+  border:none;
+}
+
+.hidden{display:none!important}
+
+.muted{color:var(--muted)}
+
+.login{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.login-box{
+  width:420px;
+  max-width:100%;
+  padding:35px;
+  border:1px solid var(--border);
+  border-radius:25px;
+  background:rgba(13,20,37,.94);
+  box-shadow:0 30px 100px #0008;
+}
+
+.logo-big{
+  width:60px;
+  height:60px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  color:#07101c;
+  font-size:30px;
+  font-weight:900;
+  margin-bottom:20px;
+}
+
+.brand{
+  color:var(--cyan);
+  font-size:12px;
+  letter-spacing:3px;
+  font-weight:bold;
+}
+
+.login h1{
+  font-size:32px;
+  margin:8px 0;
+}
+
+.login form{
+  margin-top:25px;
+}
+
+label{
+  display:block;
+  font-size:13px;
+  color:#cbd5e8;
+  margin-bottom:14px;
+}
+
+input,select{
+  width:100%;
+  margin-top:7px;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  background:#080d19;
+  color:white;
+  outline:none;
+}
+
+input:focus,select:focus{
+  border-color:var(--cyan);
+}
+
+.primary{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  color:#06101a;
+  font-weight:bold;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+}
+
+.secondary{
+  padding:11px 15px;
+  border-radius:11px;
+  background:#17223a;
+  color:white;
+  border:1px solid var(--border);
+}
+
+.demo{
+  margin-top:20px;
+  padding:13px;
+  border-radius:12px;
+  background:#080e1b;
+  border:1px dashed var(--border);
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.error{
+  color:var(--red);
+  font-size:13px;
+  margin-top:10px;
+}
+
+/* APP */
+
+.app{
+  display:flex;
+  min-height:100vh;
+}
+
+.sidebar{
+  width:255px;
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  background:rgba(6,10,19,.96);
+  border-right:1px solid var(--border);
+  padding:20px 14px;
+  z-index:50;
+  display:flex;
+  flex-direction:column;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:5px 8px 25px;
+}
+
+.logo-icon{
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+  color:#06101a;
+  font-size:22px;
+  font-weight:900;
+}
+
+.logo small{
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:3px;
+}
+
+.nav{
+  display:grid;
+  gap:5px;
+}
+
+.nav button{
+  text-align:left;
+  padding:12px;
+  border-radius:11px;
+  color:#95a2bb;
+  background:none;
+  transition:.2s;
+}
+
+.nav button:hover,
+.nav button.active{
+  background:#131f36;
+  color:white;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+}
+
+.user{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  padding:12px;
+  border-radius:13px;
+  background:#0d1527;
+  margin-bottom:10px;
+}
+
+.avatar{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#1a2c4d;
+  color:var(--cyan);
+  font-weight:bold;
+}
+
+.user small{
+  display:block;
+  color:var(--muted);
+  margin-top:3px;
+  font-size:10px;
+}
+
+.logout{
+  width:100%;
+  padding:11px;
+  background:#151f34;
+  color:white;
+  border-radius:10px;
+}
+
+.main{
+  margin-left:255px;
+  width:calc(100% - 255px);
+  padding:28px;
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.top-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.menu{
+  display:none;
+  width:40px;
+  height:40px;
+  background:#111b30;
+  color:white;
+  border-radius:10px;
+}
+
+.page-title{
+  font-size:27px;
+}
+
+.date{
+  color:var(--cyan);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:5px;
+}
+
+.notification{
+  width:42px;
+  height:42px;
+  border-radius:11px;
+  background:#111b30;
+  color:white;
+}
+
+/* CARDS */
+
+.grid{
+  display:grid;
+  gap:15px;
+}
+
+.stats{
+  grid-template-columns:repeat(4,1fr);
+}
+
+.two{
+  grid-template-columns:1.4fr .6fr;
+}
+
+.three{
+  grid-template-columns:repeat(3,1fr);
+}
+
+.card{
+  background:linear-gradient(145deg,#10182b,#0c1323);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:20px;
+}
+
+.stat{
+  position:relative;
+  overflow:hidden;
+}
+
+.stat h2{
+  font-size:29px;
+  margin:8px 0 5px;
+}
+
+.stat p{
+  color:var(--muted);
+  font-size:12px;
+}
+
+.pill{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:30px;
+  background:#18243d;
+  color:#bcd0ee;
+  font-size:10px;
+}
+
+.green{color:var(--green);background:#0d2d24}
+.yellow{color:var(--yellow);background:#322b15}
+.red{color:var(--red);background:#351723}
+
+.hero{
+  padding:27px;
+  border-radius:20px;
+  background:
+    radial-gradient(circle at 100% 0,#243a75,transparent 35%),
+    linear-gradient(120deg,#0e1a31,#12172c);
+  border:1px solid var(--border);
+  margin-bottom:16px;
+}
+
+.hero h2{
+  margin:6px 0;
+  font-size:25px;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.section-head h3{
+  font-size:17px;
+}
+
+.progress{
+  height:8px;
+  border-radius:30px;
+  background:#1a263e;
+  overflow:hidden;
+  margin:12px 0 6px;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--purple));
+  border-radius:30px;
+}
+
+.task{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:13px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.task:last-child{border-bottom:0}
+
+.check{
+  width:23px;
+  height:23px;
+  border-radius:7px;
+  background:#172239;
+  color:var(--green);
+  border:1px solid #2c3c5c;
+}
+
+.check.done{
+  background:#10382e;
+}
+
+.task-info{
+  flex:1;
+}
+
+.task-info strong{
+  display:block;
+  font-size:13px;
+}
+
+.task-info small{
+  display:block;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.badge{
+  background:#17233c;
+  color:var(--cyan);
+  padding:6px 8px;
+  border-radius:8px;
+  font-size:10px;
+}
+
+.table-wrap{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:13px 9px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+th{
+  color:var(--muted);
+}
+
+.profile{
+  display:grid;
+  grid-template-columns:160px 1fr;
+  gap:22px;
+}
+
+.photo{
+  height:190px;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  font-size:60px;
+  background:linear-gradient(145deg,#1d2b49,#0b1222);
+}
+
+.profile h2{
+  font-size:27px;
+  margin:7px 0;
+}
+
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:17px;
+}
+
+.game{
+  min-height:190px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+
+.game-icon{
+  font-size:38px;
+  margin-bottom:12px;
+}
+
+.game h3{
+  margin-bottom:7px;
+}
+
+.game button{
+  width:100%;
+}
+
+.announcement{
+  padding:14px 0;
+  border-bottom:1px solid var(--border);
+}
+
+.announcement strong{
+  font-size:13px;
+}
+
+.announcement small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+}
+
+/* MODAL */
+
+.modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:grid;
+  place-items:center;
+  background:#000b;
+  padding:20px;
+}
+
+.modal-card{
+  width:500px;
+  max-width:100%;
+  background:#10182b;
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 30px 100px #000;
+}
+
+.modal-card h3{
+  margin-bottom:18px;
+}
+
+.close{
+  margin-top:10px;
+  width:100%;
+}
+
+/* TOAST */
+
+.toast{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  padding:13px 16px;
+  background:#17253e;
+  border:1px solid #304361;
+  border-radius:12px;
+  z-index:200;
+  box-shadow:0 15px 40px #0008;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+  .sidebar{
+    transform:translateX(-100%);
+    transition:.25s;
+  }
+
+  .sidebar.open{
+    transform:translateX(0);
+  }
+
+  .main{
+    margin-left:0;
+    width:100%;
+    padding:18px;
+  }
+
+  .menu{
+    display:block;
+  }
+
+  .stats{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .two{
+    grid-template-columns:1fr;
+  }
+}
+
+@media(max-width:600px){
+  .stats,
+  .three{
+    grid-template-columns:1fr;
+  }
+
+  .profile{
+    grid-template-columns:1fr;
+  }
+
+  .photo{
+    width:100%;
+  }
+
+  .page-title{
+    font-size:21px;
+  }
+
+  .top{
+    margin-bottom:18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginPage" class="login">
+
+  <div class="login-box">
+
+    <div class="logo-big">K</div>
+
+    <div class="brand">KANTI SS</div>
+
+    <h1>School Management</h1>
+
+    <p class="muted">
+      Learn. Track. Achieve.
+    </p>
+
+    <form onsubmit="login(event)">
+
+      <label>
+        Username
+        <input id="username" required placeholder="Enter username">
+      </label>
+
+      <label>
+        Password
+        <input id="password" type="password" required placeholder="Enter password">
+      </label>
+
+      <button class="primary">
+        Sign In
+      </button>
+
+    </form>
+
+    <p id="loginError" class="error"></p>
+
+    <div class="demo">
+      <b>Demo Accounts</b><br>
+      Host: admin / admin123<br>
+      Teacher: teacher / teacher123<br>
+      Student: student / student123
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- APPLICATION -->
+
+<div id="application" class="app hidden">
+
+  <aside id="sidebar" class="sidebar">
+
+    <div class="logo">
+
+      <div class="logo-icon">K</div>
+
+      <div>
+        <b>Kanti SS</b>
+        <small>School Portal</small>
+      </div>
+
+    </div>
+
+    <nav id="navigation" class="nav"></nav>
+
+    <div class="sidebar-bottom">
+
+      <div class="user">
+
+        <div id="avatar" class="avatar">A</div>
+
+        <div>
+          <b id="userName">Admin</b>
+          <small id="userRole">HOST</small>
+        </div>
+
+      </div>
+
+      <button class="logout" onclick="logout()">
+        Log Out
+      </button>
+
+    </div>
+
+  </aside>
+
+
+  <main class="main">
+
+    <header class="top">
+
+      <div class="top-left">
+
+        <button class="menu" onclick="toggleMenu()">☰</button>
+
+        <div>
+
+          <div id="date" class="date"></div>
+
+          <h1 id="pageTitle" class="page-title">
+            Dashboard
+          </h1>
+
+        </div>
+
+      </div>
+
+      <button class="notification">
+        🔔
+      </button>
+
+    </header>
+
+    <section id="content"></section>
+
+  </main>
+
+</div>
+
+
+<script>
+
+/* ================================
+   DATA
+================================ */
+
+const accounts = {
+
+  admin:{
+    password:"admin123",
+    role:"host",
+    name:"Kanti SS Host"
+  },
+
+  teacher:{
+    password:"teacher123",
+    role:"teacher",
+    name:"Riya Sharma"
+  },
+
+  student:{
+    password:"student123",
+    role:"student",
+    name:"Aarav Poudel"
+  }
+
+};
+
+
+let database = JSON.parse(
+  localStorage.getItem("kantiSS")
+) || {
+
+  classes:[
+
+    {
+      id:1,
+      name:"Class 10",
+      section:"A",
+      teacher:"Riya Sharma",
+
+      students:[
+
+        {
+          id:101,
+          roll:1,
+          name:"Aarav Poudel",
+          attendance:94,
+
+          marks:{
+            Mathematics:88,
+            Science:91,
+            English:84,
+            Computer:96
+          },
+
+          points:780,
+          level:8,
+
+          tasks:[
+
+            {
+              title:"Finish Algebra Worksheet",
+              done:true,
+              points:20
+            },
+
+            {
+              title:"Read Science Chapter 4",
+              done:false,
+              points:15
+            },
+
+            {
+              title:"Complete Computer Assignment",
+              done:false,
+              points:20
+            }
+
+          ]
+
+        },
+
+        {
+          id:102,
+          roll:2,
+          name:"Sita Sharma",
+          attendance:91,
+
+          marks:{
+            Mathematics:82,
+            Science:87,
+            English:90,
+            Computer:93
+          },
+
+          points:620,
+          level:7,
+
+          tasks:[
+
+            {
+              title:"Science Revision",
+              done:true,
+              points:15
+            }
+
+          ]
+
+        }
+
+      ]
+
+    }
+
+  ],
+
+  announcements:[
+
+    "Unit test schedule has been published.",
+    "Science project submissions close Friday.",
+    "School will conduct a mathematics quiz next week."
+
+  ],
+
+  materials:[
+
+    "Mathematics — Linear Equations",
+    "Science — Electricity",
+    "Computer — Web Technology",
+    "English — Grammar Revision"
+
+  ]
+
+};
+
+
+let currentUser =
+  JSON.parse(sessionStorage.getItem("kantiUser")) || null;
+
+
+/* ================================
+   UTILITIES
+================================ */
+
+function save(){
+
+  localStorage.setItem(
+    "kantiSS",
+    JSON.stringify(database)
+  );
+
+}
+
+
+function student(){
+
+  return database.classes[0].students[0];
+
+}
+
+
+function toast(message){
+
+  const box=document.createElement("div");
+
+  box.className="toast";
+
+  box.textContent=message;
+
+  document.body.appendChild(box);
+
+  setTimeout(()=>{
+    box.remove();
+  },2200);
+
+}
+
+
+function closeMenu(){
+
+  document
+    .getElementById("sidebar")
+    .classList.remove("open");
+
+}
+
+
+function toggleMenu(){
+
+  document
+    .getElementById("sidebar")
+    .classList.toggle("open");
+
+}
+
+
+/* ================================
+   LOGIN
+================================ */
+
+function login(event){
+
+  event.preventDefault();
+
+  const username=
+    document.getElementById("username").value.trim();
+
+  const password=
+    document.getElementById("password").value;
+
+  const account=accounts[username];
+
+  if(!account || account.password!==password){
+
+    document.getElementById("loginError").textContent=
+      "Invalid username or password.";
+
+    return;
+
+  }
+
+  currentUser={
+    username,
+    ...account
+  };
+
+  sessionStorage.setItem(
+    "kantiUser",
+    JSON.stringify(currentUser)
+  );
+
+  startApp();
+
+}
+
+
+function logout(){
+
+  sessionStorage.removeItem("kantiUser");
+
+  location.reload();
+
+}
+
+
+/* ================================
+   APP START
+================================ */
+
+function startApp(){
+
+  document
+    .getElementById("loginPage")
+    .classList.add("hidden");
+
+  document
+    .getElementById("application")
+    .classList.remove("hidden");
+
+  document.getElementById("userName").textContent=
+    currentUser.name;
+
+  document.getElementById("userRole").textContent=
+    currentUser.role.toUpperCase();
+
+  document.getElementById("avatar").textContent=
+    currentUser.name.charAt(0);
+
+  document.getElementById("date").textContent=
+    new Date().toLocaleDateString(
+      undefined,
+      {
+        weekday:"long",
+        month:"long",
+        day:"numeric"
+      }
+    );
+
+  createNavigation();
+
+  showPage("dashboard");
+
+}
+
+
+/* ================================
+   NAVIGATION
+================================ */
+
+function createNavigation(){
+
+  let items=[
+
+    ["dashboard","▦","Dashboard"],
+    ["classes","🏫","Classes"],
+    ["tasks","✓","Today's Tasks"],
+    ["attendance","◷","Attendance"],
+    ["timetable","▦","Timetable"],
+    ["exams","📋","Examinations"],
+    ["materials","📚","Study Materials"],
+    ["announcements","📢","Announcements"]
+
+  ];
+
+
+  if(currentUser.role==="student"){
+
+    items=[
+
+      ["dashboard","▦","Dashboard"],
+      ["profile","👤","My Profile"],
+      ["tasks","✓","Today's Tasks"],
+      ["points","★","Kanti Points"],
+      ["games","🎮","Educational Games"],
+      ["attendance","◷","Attendance"],
+      ["timetable","▦","Timetable"],
+      ["exams","📋","Examinations"],
+      ["materials","📚","Study Materials"],
+      ["announcements","📢","Announcements"]
+
+    ];
+
+  }
+
+
+  document.getElementById("navigation").innerHTML=
+
+    items.map(item=>`
+
+      <button
+        data-page="${item[0]}"
+        onclick="showPage('${item[0]}')"
+      >
+
+        ${item[1]} &nbsp; ${item[2]}
+
+      </button>
+
+    `).join("");
+
+}
+
+
+/* ================================
+   PAGE ROUTER
+================================ */
+
+function showPage(page){
+
+  closeMenu();
+
+  document
+    .querySelectorAll(".nav button")
+    .forEach(button=>{
+
+      button.classList.toggle(
+        "active",
+        button.dataset.page===page
+      );
+
+    });
+
+
+  document.getElementById("pageTitle").textContent=
+    page
+      .replace(/^\w/,x=>x.toUpperCase())
+      .replaceAll("-"," ");
+
+
+  const pages={
+
+    dashboard,
+    classes,
+    tasks,
+    attendance,
+    timetable,
+    exams,
+    materials,
+    announcements,
+    games,
+    points,
+    profile
+
+  };
+
+
+  if(pages[page]){
+
+    pages[page](
+      document.getElementById("content")
+    );
+
+  }
+
+}
+
+
+/* ================================
+   DASHBOARD
+================================ */
+
+function dashboard(content){
+
+  if(currentUser.role==="student"){
+
+    const s=student();
+
+    content.innerHTML=`
+
+      <div class="hero">
+
+        <div class="date">STUDENT DASHBOARD</div>
+
+        <h2>
+          Welcome back, ${s.name} 👋
+        </h2>
+
+        <p class="muted">
+          Keep learning and complete today's goals.
+        </p>
+
+        <div class="progress">
+          <span style="width:${s.points%100}%"></span>
+        </div>
+
+        <small>
+          Level ${s.level} ·
+          ${s.points} Kanti Points
+        </small>
+
+      </div>
+
+
+      <div class="grid stats">
+
+        <div class="card stat">
+          <p>Attendance</p>
+          <h2>${s.attendance}%</h2>
+          <span class="pill green">Good</span>
+        </div>
+
+        <div class="card stat">
+          <p>Kanti Points</p>
+          <h2>${s.points}</h2>
+          <span class="pill">Level ${s.level}</span>
+        </div>
+
+        <div class="card stat">
+          <p>Pending Tasks</p>
+          <h2>${s.tasks.filter(t=>!t.done).length}</h2>
+          <span class="pill yellow">Focus</span>
+        </div>
+
+        <div class="card stat">
+          <p>Achievements</p>
+          <h2>12</h2>
+          <span class="pill">Unlocked</span>
+        </div>
+
+      </div>
+
+
+      <br>
+
+
+      <div class="grid two">
+
+        <div class="card">
+
+          <div class="section-head">
+
+            <h3>Today's Tasks</h3>
+
+            <button
+              class="secondary"
+              onclick="showPage('tasks')"
+            >
+              View All
+            </button>
+
+          </div>
+
+          ${taskHTML(s)}
+
+        </div>
+
+
+        <div class="card">
+
+          <div class="section-head">
+            <h3>Announcements</h3>
+          </div>
+
+          ${database.announcements.map(a=>`
+
+            <div class="announcement">
+
+              <strong>${a}</strong>
+
+              <small>
+                School Office · Today
+              </small>
+
+            </div>
+
+          `).join("")}
+
+        </div>
+
+      </div>
+
+    `;
+
+    return;
+
+  }
+
+
+  content.innerHTML=`
+
+    <div class="hero">
+
+      <div class="date">ADMINISTRATION</div>
+
+      <h2>
+        Welcome, ${currentUser.name}
+      </h2>
+
+      <p class="muted">
+        Manage students, teachers, attendance,
+        marks and school activities.
+      </p>
+
+    </div>
+
+
+    <div class="grid stats">
+
+      <div class="card stat">
+        <p>Total Students</p>
+        <h2>1,248</h2>
+        <span class="pill green">Active</span>
+      </div>
+
+      <div class="card stat">
+        <p>Total Classes</p>
+        <h2>32</h2>
+        <span class="pill">Active</span>
+      </div>
+
+      <div class="card stat">
+        <p>Attendance</p>
+        <h2>92.8%</h2>
+        <span class="pill green">Healthy</span>
+      </div>
+
+      <div class="card stat">
+        <p>Pending Reviews</p>
+        <h2>27</h2>
+        <span class="pill yellow">Action</span>
+      </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="grid two">
+
+      <div class="card">
+
+        <div class="section-head">
+          <h3>Recent Activity</h3>
+        </div>
+
+        ${[
+
+          "Aarav submitted Algebra task",
+          "Class 10 A attendance updated",
+          "New examination schedule posted",
+          "Science material uploaded"
+
+        ].map((x,i)=>`
+
+          <div class="task">
+
+            <span class="badge">
+              ${i+1}
+            </span>
+
+            <div class="task-info">
+
+              <strong>${x}</strong>
+
+              <small>
+                Today
+              </small>
+
+            </div>
+
+          </div>
+
+        `).join("")}
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="section-head">
+          <h3>Quick Actions</h3>
+        </div>
+
+        <div class="actions">
+
+          <button
+            class="primary"
+            onclick="showPage('classes')"
+          >
+            Manage Classes
+          </button>
+
+          <button
+            class="secondary"
+            onclick="showPage('attendance')"
+          >
+            Attendance
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* ================================
+   TASKS
+================================ */
+
+function taskHTML(s){
+
+  return s.tasks.map((task,index)=>`
+
+    <div class="task">
+
+      <button
+        class="check ${task.done?"done":""}"
+        onclick="toggleTask(${index})"
+      >
+        ${task.done?"✓":""}
+      </button>
+
+      <div class="task-info">
+
+        <strong>
+          ${task.title}
+        </strong>
+
+        <small>
+          ${task.done?"Completed":"Pending"}
+          · +${task.points} points
+        </small>
+
+      </div>
+
+      <span class="badge">
+        ${task.done?"DONE":"TODO"}
+      </span>
+
+    </div>
+
+  `).join("");
+
+}
+
+
+function tasks(content){
+
+  const s=student();
+
+  content.innerHTML=`
+
+    <div class="card">
+
+      <div class="section-head">
+
+        <h3>Today's Tasks</h3>
+
+        <button
+          class="secondary"
+          onclick="newTask()"
+        >
+          + Add Task
+        </button>
+
+      </div>
+
+      ${taskHTML(s)}
+
+    </div>
+
+  `;
+
+}
+
+
+function toggleTask(index){
+
+  const s=student();
+
+  const task=s.tasks[index];
+
+  if(!task.done){
+
+    task.done=true;
+
+    s.points+=task.points;
+
+    s.level=
+      Math.floor(s.points/100)+1;
+
+    toast(
+      "Task completed! +"+
+      task.points+
+      " Kanti Points"
+    );
+
+  }else{
+
+    task.done=false;
+
+    s.points=
+      Math.max(
+        0,
+        s.points-task.points
+      );
+
+  }
+
+  save();
+
+  showPage("tasks");
+
+}
+
+
+function newTask(){
+
+  openModal(`
+
+    <h3>Create Study Task</h3>
+
+    <label>
+      Task Name
+      <input
+        id="newTaskName"
+        placeholder="Example: Revise Algebra"
+      >
+    </label>
+
+    <label>
+      Deadline
+      <input
+        id="newTaskDeadline"
+        type="datetime-local"
+      >
+    </label>
+
+    <button
+      class="primary"
+      onclick="createTask()"
+    >
+      Create Task
+    </button>
+
+  `);
+
+}
+
+
+function createTask(){
+
+  const title=
+    document.getElementById("newTaskName")
+    .value.trim();
+
+  if(!title)return;
+
+  student().tasks.push({
+
+    title,
+    done:false,
+    points:10,
+    deadline:
+      document.getElementById("newTaskDeadline").value
+
+  });
+
+  save();
+
+  closeModal();
+
+  toast("New task created");
+
+  showPage("tasks");
+
+}
+
+
+/* ================================
+   CLASSES
+================================ */
+
+function classes(content){
+
+  content.innerHTML=`
+
+    <div class="card">
+
+      <div class="section-head">
+
+        <h3>Classes & Students</h3>
+
+        ${
+          currentUser.role!=="student"
+          ?
+          `<button
+             class="secondary"
+             onclick="addStudent()"
+           >
+             + Add Student
+           </button>`
+          :
+          ""
+        }
+
+      </div>
+
+      ${database.classes.map(c=>`
+
+        <div
+          class="card"
+          style="margin-bottom:12px"
+        >
+
+          <div class="section-head">
+
+            <div>
+
+              <h3>
+                ${c.name} —
+                Section ${c.section}
+              </h3>
+
+              <small class="muted">
+                Class Teacher:
+                ${c.teacher}
+              </small>
+
+            </div>
+
+            <span class="pill">
+              ${c.students.length}
+              Students
+            </span>
+
+          </div>
+
+
+          <div class="table-wrap">
+
+            <table>
+
+              <thead>
+
+                <tr>
+                  <th>Roll</th>
+                  <th>Student</th>
+                  <th>Attendance</th>
+                  <th>Action</th>
+                </tr>
+
+              </thead>
+
+              <tbody>
+
+                ${c.students.map(s=>`
+
+                  <tr>
+
+                    <td>${s.roll}</td>
+
+                    <td>
+                      <button
+                        class="secondary"
+                        onclick="studentProfile(${s.id})"
+                      >
+                        ${s.name}
+                      </button>
+                    </td>
+
+                    <td>
+                      ${s.attendance}%
+                    </td>
+
+                    <td>
+
+                      <button
+                        class="secondary"
+                        onclick="studentProfile(${s.id})"
+                      >
+                        Profile
+                      </button>
+
+                    </td>
+
+                  </tr>
+
+                `).join("")}
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </div>
+
+      `).join("")}
+
+    </div>
+
+  `;
+
+}
+
+
+function studentProfile(id){
+
+  const s=
+    database.classes
+      .flatMap(c=>c.students)
+      .find(x=>x.id===id);
+
+  document.getElementById("pageTitle")
+    .textContent="Student Profile";
+
+  document.getElementById("content").innerHTML=`
+
+    <div class="card profile">
+
+      <div>
+
+        <div class="photo">
+          👨‍🎓
+        </div>
+
+      </div>
+
+
+      <div>
+
+        <div class="date">
+          STUDENT PROFILE
+        </div>
+
+        <h2>${s.name}</h2>
+
+        <p class="muted">
+          Class 10 · Section A ·
+          Roll ${s.roll}
+        </p>
+
+
+        <div class="grid two">
+
+          <div>
+            <small class="muted">
+              Attendance
+            </small>
+
+            <h2>
+              ${s.attendance}%
+            </h2>
+          </div>
+
+          <div>
+            <small class="muted">
+              Kanti Points
+            </small>
+
+            <h2>
+              ${s.points}
+            </h2>
+          </div>
+
+        </div>
+
+
+        <div class="actions">
+
+          ${
+            currentUser.role!=="student"
+            ?
+            `<button
+               class="secondary"
+               onclick="editMarks(${s.id})"
+             >
+               Edit Marks
+             </button>`
+            :
+            ""
+          }
+
+          <button
+            class="secondary"
+            onclick="showPage('classes')"
+          >
+            Back
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <br>
+
+
+    <div class="grid two">
+
+      <div class="card">
+
+        <h3>Subject Marks</h3>
+
+        ${Object.entries(s.marks).map(
+          ([subject,mark])=>`
+
+            <div class="task">
+
+              <div class="task-info">
+
+                <strong>
+                  ${subject}
+                </strong>
+
+                <small>
+                  ${mark}/100
+                </small>
+
+              </div>
+
+              <span class="badge">
+                ${mark>=90?"A+":mark>=80?"A":"B+"}
+              </span>
+
+            </div>
+
+        `).join("")}
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>Tasks</h3>
+
+        ${taskHTML(s)}
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+function editMarks(id){
+
+  const s=
+    database.classes
+      .flatMap(c=>c.students)
+      .find(x=>x.id===id);
+
+  const inputs=
+    Object.entries(s.marks).map(
+      ([subject,mark])=>`
+
+        <label>
+
+          ${subject}
+
+          <input
+            type="number"
+            min="0"
+            max="100"
+            value="${mark}"
+            data-subject="${subject}"
+          >
+
+        </label>
+
+      `
+    ).join("");
+
+  openModal(`
+
+    <h3>Edit Student Marks</h3>
+
+    ${inputs}
+
+    <button
+      class="primary"
+      onclick="saveMarks(${id})"
+    >
+      Save Marks
+    </button>
+
+  `);
+
+}
+
+
+function saveMarks(id){
+
+  const s=
+    database.classes
+      .flatMap(c=>c.students)
+      .find(x=>x.id===id);
+
+  document
+    .querySelectorAll("[data-subject]")
+    .forEach(input=>{
+
+      s.marks[input.dataset.subject]=
+        Number(input.value);
+
+    });
+
+  save();
+
+  closeModal();
+
+  toast("Marks updated successfully");
+
+  studentProfile(id);
+
+}
+
+
+function addStudent(){
+
+  openModal(`
+
+    <h3>Add Student</h3>
+
+    <label>
+      Student Name
+      <input id="studentName">
+    </label>
+
+    <label>
+      Roll Number
+      <input id="studentRoll" type="number">
+    </label>
+
+    <button
+      class="primary"
+      onclick="createStudent()"
+    >
+      Add Student
+    </button>
+
+  `);
+
+}
+
+
+function createStudent(){
+
+  const name=
+    document.getElementById("studentName")
+      .value.trim();
+
+  const roll=
+    Number(
+      document.getElementById("studentRoll")
+        .value
+    );
+
+  if(!name)return;
+
+  database.classes[0].students.push({
+
+    id:Date.now(),
+    roll:roll ||
+      database.classes[0].students.length+1,
+
+    name,
+    attendance:100,
+
+    marks:{
+      Mathematics:0,
+      Science:0,
+      English:0,
+      Computer:0
+    },
+
+    points:0,
+    level:1,
+    tasks:[]
+
+  });
+
+  save();
+
+  closeModal();
+
+  toast("Student added");
+
+  showPage("classes");
+
+}
+
+
+/* ================================
+   ATTENDANCE
+================================ */
+
+function attendance(content){
+
+  const students=
+    database.classes.flatMap(c=>c.students);
+
+  content.innerHTML=`
+
+    <div class="card">
+
+      <div class="section-head">
+
+        <h3>Attendance Management</h3>
+
+        <span class="pill green">
+          Today · 92.8%
+        </span>
+
+      </div>
+
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>Student</th>
+              <th>Class</th>
+              <th>Attendance</th>
+              <th>Status</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            ${students.map(s=>`
+
+              <tr>
+
+                <td>${s.name}</td>
+
+                <td>Class 10 A</td>
+
+                <td>${s.attendance}%</td>
+
+                <td>
+                  <span class="pill green">
+                    Present
+                  </span>
+                </td>
+
+              </tr>
+
+            `).join("")}
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* ================================
+   TIMETABLE
+================================ */
+
+function timetable(content){
+
+  const days=[
+    "Sunday",
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday"
+  ];
+
+  content.innerHTML=`
+
+    <div class="grid three">
+
+      ${days.map(day=>`
+
+        <div class="card">
+
+          <h3>${day}</h3>
+
+          <br>
+
+          <p class="muted">
+            10:00 — Mathematics
+          </p>
+
+          <p class="muted">
+            11:00 — Science
+          </p>
+
+          <p class="muted">
+            12:00 — English
+          </p>
+
+          <p class="muted">
+            1:00 — Computer
+          </p>
+
+        </div>
+
+      `).join("")}
+
+    </div>
+
+  `;
+
+}
+
+
+/* ================================
+   EXAMS
+================================ */
+
+function exams(content){
+
+  content.innerHTML=`
+
+    <div class="card">
+
+      <div class="section-head">
+
+        <h3>Examination Schedule</h3>
+
+        <span class="pill yellow">
+          Upcoming
+        </span>
+
+      </div>
+
+
+      ${[
+
+        ["Mathematics","September 2"],
+        ["Science","September 4"],
+        ["English","September 6"],
+        ["Computer","September 8"]
+
+      ].map(x=>`
+
+        <div class="task">
+
+          <div class="task-info">
+
+            <strong>${x[0]}</strong>
+
+            <small>
+              Class 10 · ${x[1]}
+            </small>
+
+          </div>
+
+          <span class="badge">
+            EXAM
+          </span>
+
+        </div>
+
+      `).join("")}
+
+    </div>
+
+  `;
+
+}
+
+
+/* ================================
+   MATERIALS
+================================ */
+
+function materials(content){
+
+  content.innerHTML=`
+
+    <div class="card">
+
+      <div class="section-head">
+        <h3>Study Materials</h3>
+      </div>
+
+      ${database.materials.map(material=>`
+
+        <div class="task">
+
+          <span class="badge">
+            PDF
+          </span>
+
+          <div class="task-info">
+
+            <strong>
+              ${material}
+            </strong>
+
+            <small>
+              Learning material
+            </small>
+
+          </div>
+
+          <button
+            class="secondary"
+            onclick="toast('Material opened')"
+          >
+            Open
+          </button>
+
+        </div>
+
+      `).join("")}
+
+    </div>
+
+  `;
+
+}
+
+
+/* ================================
+   ANNOUNCEMENTS
+================================ */
+
+function announcements(content){
+
+  content.innerHTML=`
+
+    <div class="card">
+
+      <div class="section-head">
+
+        <h3>School Announcements</h3>
+
+        ${
+          currentUser.role!=="student"
+          ?
+          `<button
+             class="secondary"
+             onclick="newAnnouncement()"
+           >
+             + Announcement
+           </button>`
+          :
+          ""
+        }
+
+      </div>
+
+      ${database.announcements.map(a=>`
+
+        <div class="announcement">
+
+          <strong>
+            ${a}
+          </strong>
+
+          <small>
+            Kanti SS School Office · Today
+          </small>
+
+        </div>
+
+      `).join("")}
+
+    </div>
+
+  `;
+
+}
+
+
+function newAnnouncement(){
+
+  openModal(`
+
+    <h3>New Announcement</h3>
+
+    <label>
+
+      Announcement
+
+      <input
+        id="announcementText"
+        placeholder="Enter announcement"
+      >
+
+    </label>
+
+    <button
+      class="primary"
+      onclick="createAnnouncement()"
+    >
+      Publish
+    </button>
+
+  `);
+
+}
+
+
+function createAnnouncement(){
+
+  const text=
+    document.getElementById("announcementText")
+      .value.trim();
+
+  if(!text)return;
+
+  database.announcements.unshift(text);
+
+  save();
+
+  closeModal();
+
+  toast("Announcement published");
+
+  showPage("announcements");
+
+}
+
+
+/* ================================
+   GAMES
+================================ */
+
+function games(content){
+
+  const games=[
+
+    [
+      "🏃",
+      "Running Quiz",
+      "Choose the correct path and keep running."
+    ],
+
+    [
+      "🧠",
+      "Mini Quiz",
+      "Fast multiple-choice questions."
+    ],
+
+    [
+      "➗",
+      "Math Master",
+      "Solve mathematics problems and level up."
+    ],
+
+    [
+      "🃏",
+      "Memory Booster",
+      "Test your memory with patterns and sequences."
+    ]
+
+  ];
+
+  content.innerHTML=`
+
+    <div class="grid two">
+
+      ${games.map((game,i)=>`
+
+        <div class="card game">
+
+          <div>
+
+            <div class="game-icon">
+              ${game[0]}
+            </div>
+
+            <h3>
+              ${game[1]}
+            </h3>
+
+            <p class="muted">
+              ${game[2]}
+            </p>
+
+          </div>
+
+          <button
+            class="primary"
+            onclick="playGame(${i})"
+          >
+            Play Game
+          </button>
+
+        </div>
+
+      `).join("")}
+
+    </div>
+
+  `;
+
+}
+
+
+function playGame(index){
+
+  const questions=[
+
+    {
+      title:"Running Quiz",
+      q:"What is 8 × 7?",
+      answers:["54","56","64"],
+      correct:1
+    },
+
+    {
+      title:"Mini Quiz",
+      q:"Which number is prime?",
+      answers:["21","29","35"],
+      correct:1
+    },
+
+    {
+      title:"Math Master",
+      q:"What is the area of a rectangle 8 × 5?",
+      answers:["13","40","80"],
+      correct:1
+    },
+
+    {
+      title:"Memory Booster",
+      q:"What comes next? 2, 4, 8, 16, ?",
+      answers:["20","24","32"],
+      correct:2
+    }
+
+  ];
+
+  const game=questions[index];
+
+  openModal(`
+
+    <h3>
+      ${game.title}
+    </h3>
+
+    <p style="margin-bottom:20px">
+      ${game.q}
+    </p>
+
+    <div class="actions">
+
+      ${game.answers.map(
+        (answer,i)=>`
+
+          <button
+            class="secondary"
+            onclick="answerGame(${i===game.correct})"
+          >
+            ${answer}
+          </button>
+
+        `
+      ).join("")}
+
+    </div>
+
+  `);
+
+}
+
+
+function answerGame(correct){
+
+  closeModal();
+
+  if(correct){
+
+    student().points+=10;
+
+    student().level=
+      Math.floor(student().points/100)+1;
+
+    save();
+
+    toast(
+      "Correct answer! +10 Kanti Points ⭐"
+    );
+
+  }else{
+
+    toast(
+      "Incorrect. Keep practicing!"
+    );
+
+  }
+
+}
+
+
+/* ================================
+   POINTS
+================================ */
+
+function points(content){
+
+  const s=student();
+
+  const progress=
+    s.points%100;
+
+  content.innerHTML=`
+
+    <div class="hero">
+
+      <div class="date">
+        KANTI REWARDS
+      </div>
+
+      <h2>
+        ⭐ ${s.points} Kanti Points
+      </h2>
+
+      <p class="muted">
+        Current Level: ${s.level}
+      </p>
+
+      <div class="progress">
+        <span style="width:${progress}%"></span>
+      </div>
+
+      <small>
+        ${100-progress}
+        points to next level
+      </small>
+
+    </div>
+
+
+    <div class="grid three">
+
+      <div class="card">
+
+        <h3>🏆 Academic Goal</h3>
+
+        <br>
+
+        <p class="muted">
+          Complete academic targets.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>🔥 Study Streak</h3>
+
+        <br>
+
+        <p class="muted">
+          Maintain a consistent study streak.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>🧠 Quiz Master</h3>
+
+        <br>
+
+        <p class="muted">
+          Answer questions correctly.
+        </p>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/* ================================
+   PROFILE
+================================ */
+
+function profile(content){
+
+  studentProfile(student().id);
+
+}
+
+
+/* ================================
+   MODAL
+================================ */
+
+function openModal(html){
+
+  const modal=
+    document.createElement("div");
+
+  modal.id="modal";
+
+  modal.className="modal";
+
+  modal.innerHTML=`
+
+    <div class="modal-card">
+
+      ${html}
+
+      <button
+        class="secondary close"
+        onclick="closeModal()"
+      >
+        Cancel
+      </button>
+
+    </div>
+
+  `;
+
+  document.body.appendChild(modal);
+
+}
+
+
+function closeModal(){
+
+  document
+    .getElementById("modal")
+    ?.remove();
+
+}
+
+
+/* ================================
+   START
+================================ */
+
+if(currentUser){
+
+  startApp();
+
+}
+
+</script>
+
+</body>
+</html>
